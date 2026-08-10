@@ -1,22 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ExperienceGraph from '../components/ExperienceGraph.astro';
 ---
 
 <Layout>
     <main class="min-h-screen bg-black text-white">
-        <section class="flex min-h-screen items-center justify-center">
-            <div class="text-center">
-                <p class="mb-4 font-mono text-sm uppercase tracking-[0.3em] text-gray-400">
-                    SYSTEM ONLINE
+        <section class="flex min-h-screen flex-col">
+            <header class="px-8 py-8">
+                <p class="font-mono text-xs uppercase tracking-[0.3em] text-gray-500">
+                    PROFESSIONAL NETWORK
                 </p>
 
-                <h1 class="font-mono text-5xl font-bold tracking-tight">
+                <h1 class="mt-2 font-mono text-3xl font-bold tracking-tight">
                     SUSHANT SAHANI
                 </h1>
+            </header>
 
-                <p class="mt-4 font-mono text-lg text-gray-400">
-                    AEROSPACE ENGINEER
-                </p>
+            <div class="flex-1 px-8 pb-8">
+                <ExperienceGraph />
             </div>
         </section>
     </main>

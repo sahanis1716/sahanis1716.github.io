@@ -1,0 +1,120 @@
+---
+---
+
+<div
+    id="experience-graph"
+    class="h-[70vh] min-h-125 w-full overflow-hidden rounded-lg border border-white/10 bg-black"
+></div>
+
+<script>
+    import Graph from 'graphology';
+    import Sigma from 'sigma';
+    import { nodes } from '../data/nodes';
+    import { edges } from '../data/edges';
+
+    const container = document.getElementById('experience-graph');
+
+    if (!container) {
+        throw new Error('Experience graph container not found.');
+    }
+
+    const graph = new Graph();
+
+    // --------------------------------------------------
+    // Add nodes
+    // --------------------------------------------------
+
+    for (const node of nodes) {
+        graph.addNode(node.id, {
+            label: node.label,
+            category: node.type,
+            description: node.description ?? '',
+            layer2: node.layer2 ?? false,
+
+            x: 0,
+            y: 0,
+            size: 8,
+            color: '#ffffff',
+        });
+    }
+
+    // --------------------------------------------------
+    // Add edges
+    // --------------------------------------------------
+
+    for (const edge of edges) {
+        if (
+            graph.hasNode(edge.source) &&
+            graph.hasNode(edge.target) &&
+            !graph.hasEdge(edge.source, edge.target)
+        ) {
+            graph.addEdge(edge.source, edge.target, {
+                relationship: edge.relationship,
+                color: '#333333',
+                size: 1,
+            });
+        }
+    }
+
+    // --------------------------------------------------
+    // Temporary layout
+    // --------------------------------------------------
+    //
+    // This is only a prototype layout.
+    // We will replace it with a proper force-directed
+    // layout once the graph is rendering correctly.
+    //
+
+    const centerNode = 'sushant';
+
+    graph.setNodeAttribute(centerNode, 'x', 0);
+    graph.setNodeAttribute(centerNode, 'y', 0);
+    graph.setNodeAttribute(centerNode, 'size', 18);
+
+    const otherNodes = nodes.filter((node) => node.id !== centerNode);
+
+    const radius = 350;
+
+    otherNodes.forEach((node, index) => {
+        const angle = (index / otherNodes.length) * Math.PI * 2;
+
+        graph.setNodeAttribute(
+            node.id,
+            'x',
+            Math.cos(angle) * radius,
+        );
+
+        graph.setNodeAttribute(
+            node.id,
+            'y',
+            Math.sin(angle) * radius,
+        );
+    });
+
+    // --------------------------------------------------
+    // Sigma renderer
+    // --------------------------------------------------
+
+    const renderer = new Sigma(graph, container, {
+        renderLabels: true,
+        defaultNodeColor: '#ffffff',
+        defaultEdgeColor: '#333333',
+    });
+
+    console.log('Experience graph initialized.', {
+        nodes: graph.order,
+        edges: graph.size,
+    });
+
+    // --------------------------------------------------
+    // Interaction tests
+    // --------------------------------------------------
+
+    renderer.on('enterNode', ({ node }) => {
+        console.log('Entered node:', node);
+    });
+
+    renderer.on('clickNode', ({ node }) => {
+        console.log('Clicked node:', node);
+    });
+</script>
