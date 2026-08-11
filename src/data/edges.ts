@@ -1,7 +1,17 @@
+import type { NodeType } from './nodes';
+
 export interface ExperienceEdge {
     source: string;
     target: string;
     relationship: string;
+}
+
+export interface ExperienceNode {
+    id: string;
+    label: string;
+    type: NodeType;
+    description?: string;
+    layer2?: boolean;
 }
 
 export const edges: ExperienceEdge[] = [
