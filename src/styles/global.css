@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+.layer2-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 700ms ease,
+        transform 700ms ease;
+}
+
+.layer2-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .layer2-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
